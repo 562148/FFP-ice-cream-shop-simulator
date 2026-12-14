@@ -3,7 +3,6 @@
  * maximum weight, and cost
  */
 public interface Weighable {
-
     /**
      * @return the weight of the ingredient in grams
      */
@@ -15,12 +14,18 @@ public interface Weighable {
     int getMaxWeight();
 
     /**
+     * @return the cost of a gram of the ingredient
+     */
+    int getCostPerGram();
+
+    /**
      * @return the total cost of the ingredient in cents
      */
     int getCost();
 
     /**
+     * @param supportWeight the weight of the scoop below the ingredient
      * @return true if the ingredient exceeds its weight limit
      */
-    boolean overMaxWeight();
+    boolean overMaxWeight(int supportWeight);
 }
