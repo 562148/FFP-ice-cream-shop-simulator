@@ -23,6 +23,7 @@ public class ShopTester {
         testCustomerValidation();
         testBalance();
         testInitialShopState();
+        testIngredientExpenses();
 
         System.out.println("\n=== TEST RESULTS ===");
         System.out.println("Passed: " + passed);
@@ -233,4 +234,37 @@ public class ShopTester {
         check(!shop.hasCurrentIceCream(),
                 "No ice cream currently being prepared");
     }
+
+
+    /**
+     * Tests ingredient expenses and financial losses
+     * from discarded ice creams.
+     */
+    public static void testIngredientExpenses() {
+
+        Shop shop = new Shop();
+
+        shop.startIceCream("Cup");
+
+        shop.addScoop(new Scoop("Vanilla"));
+
+        check(shop.getBalance() == -33,
+                "Scoop cost deducted");
+
+        shop.addTopping(new Sauce("Caramel", 20));
+
+        check(shop.getBalance() == -37,
+                "Topping cost deducted");
+
+        shop.addScoop(new Scoop("Chocolate", 80, 600));
+
+        check(shop.getBalance() == -85,
+                "Wasted scoop cost deducted");
+
+        shop.discardIceCream();
+
+        check(shop.getBalance() == -85,
+                "Discarding does not double charge");
+    }
+
 }
