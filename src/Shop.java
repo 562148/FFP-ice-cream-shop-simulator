@@ -15,7 +15,6 @@ public class Shop {
 
     /**
      * Returns the number of customers waiting.
-     *
      * @return number of customers in the queue
      */
     public int getCustomerCount() {
@@ -24,7 +23,6 @@ public class Shop {
 
     /**
      * Returns the number of pending orders.
-     *
      * @return number of ice cream orders in the queue
      */
     public int getPendingCount() {
@@ -33,7 +31,6 @@ public class Shop {
 
     /**
      * Returns the next customer without removing them.
-     *
      * @return next customer or null if the queue is empty
      */
     public Customer getNextCustomer() {
@@ -42,7 +39,6 @@ public class Shop {
 
     /**
      * Returns the next order without removing it.
-     *
      * @return next order or null if the queue is empty
      */
     public IceCream getNextOrder() {
@@ -51,7 +47,6 @@ public class Shop {
 
     /**
      * Returns the ice cream currently being constructed.
-     *
      * @return current ice cream
      */
     public IceCream getCurrentIceCream() {
@@ -78,7 +73,6 @@ public class Shop {
 
     /**
      * Determines whether an ice cream is being constructed.
-     *
      * @return true if a current ice cream exists
      */
     public boolean hasCurrentIceCream() {
@@ -88,7 +82,6 @@ public class Shop {
     /**
      * Adds a customer and their corresponding order
      * to the shop's queues.
-     *
      * @param customer the customer joining the queue
      * @throws IllegalArgumentException if the customer is null
      */
@@ -101,6 +94,76 @@ public class Shop {
 
         customers.offer(customer);
         iceCreams.offer(customer.getOrder());
+    }
+
+    /**
+     * Starts constructing a new ice cream
+     * @param container the type of container (cup or cone)
+     * @return true if a new ice cream was successfully started
+     */
+    public boolean startIceCream(String container) {
+
+        if (hasCurrentIceCream()) {
+            return false;
+        }
+
+        if (!"Cup".equalsIgnoreCase(container)
+                && !"Cone".equalsIgnoreCase(container)) {
+            return false;
+        }
+
+        currentIceCream = new IceCream(container);
+        return true;
+    }
+    /**
+     * Discards the ice cream currently being constructed
+     * @return true if an ice cream was discarded
+     */
+    public boolean discardIceCream() {
+
+        if (!hasCurrentIceCream()) {
+            return false;
+        }
+
+        currentIceCream = null;
+        return true;
+    }
+    /**
+     * Adds a scoop to the ice cream currently being constructed
+     * @param scoop the scoop to add
+     * @return true if the scoop was successfully added
+     */
+    public boolean addScoop(Scoop scoop) {
+
+        if (!hasCurrentIceCream() || scoop == null) {
+            return false;
+        }
+
+        int previousSize = currentIceCream.getIngredients().size();
+
+        currentIceCream.addScoop(scoop);
+
+        return currentIceCream.getIngredients().size()
+                > previousSize;
+    }
+
+    /**
+     * Adds a topping to the ice cream currently being constructed
+     * @param topping the topping to add
+     * @return true if the topping was successfully added
+     */
+    public boolean addTopping(Topping topping) {
+
+        if (!hasCurrentIceCream() || topping == null) {
+            return false;
+        }
+
+        int previousSize = currentIceCream.getIngredients().size();
+
+        currentIceCream.addTopping(topping);
+
+        return currentIceCream.getIngredients().size()
+                > previousSize;
     }
 }
 
