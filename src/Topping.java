@@ -1,6 +1,6 @@
 /**
- * Represents a topping or scoop used to construct
- * an ice cream.
+ * Represents a topping used to construct an ice cream.
+ * Serves as the superclass for different types of toppings.
  */
 public abstract class Topping extends Ingredient {
     /**
@@ -17,10 +17,15 @@ public abstract class Topping extends Ingredient {
     }
 
     /**
-     * @return true if the topping exceeds its weight limit
+     * Determines whether the topping exceeds its weight limit
+     * or the weight of the supporting scoop.
+     *
+     * @param supportWeight the weight of the supporting scoop
+     * @return true if either weight limit is exceeded
      */
-    public boolean overMaxWeight() {
-        return super.getWeight() > super.getMaxWeight();
+    @Override
+    public boolean overMaxWeight(int supportWeight) {
+        return getWeight() > getMaxWeight() || getWeight() > supportWeight;
     }
 
     /**
