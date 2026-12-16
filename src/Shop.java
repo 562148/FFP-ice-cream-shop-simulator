@@ -153,6 +153,7 @@ public class Shop {
         int previousSize = currentIceCream.getIngredients().size();
 
         currentIceCream.addScoop(scoop);
+        balance -= scoop.getCost();
 
         return currentIceCream.getIngredients().size()
                 > previousSize;
@@ -185,6 +186,11 @@ public class Shop {
         String description = currentIceCream.toString();
 
         int accuracy = currentIceCream.compare(expectedOrder);
+        int sellingPrice = expectedOrder.getCost() * 2;
+
+        int payment = sellingPrice * accuracy / 10;
+
+        balance += payment;
 
         customers.poll();
         iceCreams.poll();
@@ -196,6 +202,11 @@ public class Shop {
 
         System.out.println("Accuracy Rating: "
                 + accuracy + "/10");
+        System.out.printf("Customer Payment: $%.2f%n",
+                payment / 100.0);
+
+        System.out.printf("Shop Balance: $%.2f%n",
+                balance / 100.0);
 
         return accuracy;
     }
@@ -214,6 +225,10 @@ public class Shop {
         int previousSize = currentIceCream.getIngredients().size();
 
         currentIceCream.addTopping(topping);
+
+        if (previousSize > 0) {
+            balance -= topping.getCost();
+        }
 
         return currentIceCream.getIngredients().size()
                 > previousSize;
