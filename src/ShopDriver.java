@@ -51,11 +51,23 @@ public class ShopDriver {
                     break;
 
                 case 3:
-                    System.out.println("Start ice cream - coming soon.");
+                    System.out.println("1. Use a cone");
+                    System.out.println("2. Use a cup");
+                    int subchoice = readInt(scanner);
+                    if (subchoice == 1) {
+                        shop.startIceCream("cone");
+                        System.out.println("New ice cream started.");
+                    } else if (subchoice == 2) {
+                        shop.startIceCream("cup");
+                        System.out.println("New ice cream started.");
+                    } else {
+                        System.out.println("Invalid answer.");
+                    }
                     break;
 
                 case 4:
-                    System.out.println("Add scoop - coming soon.");
+                    System.out.print("Scoop flavor: ");
+                    shop.addScoop(new Scoop(scanner.nextLine()));
                     break;
 
                 case 5:
@@ -75,11 +87,12 @@ public class ShopDriver {
                     break;
 
                 case 8:
-                    System.out.println("Serve customer - coming soon.");
+                    shop.serve();
                     break;
 
                 case 9:
-                    System.out.println("Discard ice cream - coming soon.");
+                    shop.discardIceCream();
+                    System.out.println("Ice cream discarded.");
                     break;
 
                 case 10:
