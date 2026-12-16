@@ -1,8 +1,14 @@
+/**
+ * Represents an ingredient used to construct an ice cream.
+ * Stores its name, weight, maximum weight, and cost.
+ * Serves as the superclass for scoops and toppings.
+ */
+
 public abstract class Ingredient implements Weighable {
-    private String name;
-    private int weight;
-    private int maxWeight;
-    private int costPerGram;
+    private final String name;
+    private final int weight;
+    private final int maxWeight;
+    private final int costPerGram;
 
     /**
      * Constructs an ingredient with its weight and cost information.
@@ -15,7 +21,7 @@ public abstract class Ingredient implements Weighable {
      */
     public Ingredient(String name, int weight, int maxWeight, int costPerGram) {
         if (name == null || name.trim().isEmpty() || weight <= 0 || maxWeight <= 0 || costPerGram < 0) {
-            throw new IllegalArgumentException("Invalid topping information.");
+            throw new IllegalArgumentException("Invalid ingredient information.");
         }
 
         this.name = name;
