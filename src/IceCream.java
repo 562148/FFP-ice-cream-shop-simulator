@@ -93,8 +93,30 @@ public class IceCream {
         return string;
     }
 
+    /**
+     * Returns how close this ice cream is to a customer's
+     * order on a 1-10 scale.
+     *
+     * @param expected the customer's ordered ice cream
+     * @return an integer representing the similarity between this and the order
+     */
     public int compare(IceCream expected) {
-        // implement later
-        return -1;
+        Stack<Ingredient> compare = expected.getIngredients();
+        Stack<Ingredient> temp = new Stack<>();
+        int maxScore = ingredients.size() + compare.size() + 1;
+        double score = 0;
+
+        while (true) {
+            if (ingredients.peek().getMaxWeight() == 0 && compare.peek().getMaxWeight() != 0) {
+                    compare.pop();
+            } else if (compare.peek().getMaxWeight() == 0 && ingredients.peek().getMaxWeight() != 0) {
+                    ingredients.pop();
+            } else if (temp.push(ingredients.pop()).compare(compare.pop())) {
+                score += 2;
+            }
+            if (ingredients.isEmpty() || compare.isEmpty()) {
+                return (int) (score / maxScore * 10 + 1);
+            }
+        }
     }
 }

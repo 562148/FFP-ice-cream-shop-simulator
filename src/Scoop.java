@@ -15,14 +15,13 @@ public class Scoop extends Ingredient {
     }
 
     /**
-     * Constructs a scoop of ice cream with default cost
-     * per kilogram.
+     * Constructs a scoop of ice cream with default scoop
+     * size and cost per kilogram.
      *
      * @param name flavor of the scoop
-     * @param weight weight in grams
      */
-    public Scoop(String name, int weight) {
-        super(name, weight, 0, 600);
+    public Scoop(String name) {
+        super(name, 55, 0, 600);
     }
 
     /**

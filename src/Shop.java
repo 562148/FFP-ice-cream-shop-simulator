@@ -1,3 +1,4 @@
+import java.util.NoSuchElementException;
 import java.util.Queue;
 import java.util.LinkedList;
 
@@ -155,6 +156,22 @@ public class Shop {
 
         return currentIceCream.getIngredients().size()
                 > previousSize;
+    }
+
+    /**
+     * Serves the front customer with the front ice cream. Prints the
+     * similarity between the served ice cream and their order.
+     * @throws NoSuchElementException if there are no customers or no ice creams to serve
+     */
+    public void serve() {
+        if (customers.isEmpty()) {
+            throw new NoSuchElementException("No customers to serve.");
+        }
+        if (iceCreams.isEmpty()) {
+            throw new NoSuchElementException("No ice creams to serve.");
+        }
+        System.out.println(customers.peek().getName() + " was served " + iceCreams.peek() + ".");
+        System.out.println("Accuracy Rating: " + iceCreams.poll().compare(customers.poll().getOrder()) + "/10");
     }
 
     /**
