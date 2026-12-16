@@ -108,8 +108,8 @@ public class IceCream {
             if (i < ingredients.size() - 1) {
                 result += ", ";
             }
-            result += "and " + ingredients.get(0);
         }
+        result += "and " + ingredients.get(0);
 
         return result;
     }
