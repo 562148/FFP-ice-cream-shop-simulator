@@ -31,7 +31,6 @@ public class IceCream {
         weight += s.getWeight();
         cost += s.getCost();
         ingredients.push(s);
-        System.out.println("The scoop was successfully added.");
     }
 
     /**
@@ -51,7 +50,6 @@ public class IceCream {
         weight += t.getWeight();
         cost += t.getCost();
         ingredients.push(t);
-        System.out.println("The topping was successfully added.");
     }
 
     /**

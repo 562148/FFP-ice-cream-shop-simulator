@@ -72,13 +72,20 @@ public class ShopDriver {
 
                 case 5:
                     displayToppings();
+                    System.out.print("Topping type: ");
+                    String type = scanner.nextLine().toLowerCase();
+                    System.out.print("Topping name: ");
+                    String name = scanner.nextLine();
+                    System.out.print("Topping weight (grams): ");
+                    switch (type) {
+                        case "candy": shop.addTopping(new Candy(name, scanner.nextInt())); break;
+                        case "crumble": shop.addTopping(new Crumble(name, scanner.nextInt())); break;
+                        case "sauce": shop.addTopping(new Sauce(name, scanner.nextInt())); break;
+                        default: scanner.nextInt(); System.out.println("Invalid type.");
+                    }
                     break;
 
                 case 6:
-                    System.out.println("Remove ingredient - coming soon.");
-                    break;
-
-                case 7:
                     if (shop.hasCurrentIceCream()) {
                         System.out.println(shop.getCurrentIceCream());
                     } else {
@@ -86,16 +93,16 @@ public class ShopDriver {
                     }
                     break;
 
-                case 8:
+                case 7:
                     shop.serve();
                     break;
 
-                case 9:
+                case 8:
                     shop.discardIceCream();
                     System.out.println("Ice cream discarded.");
                     break;
 
-                case 10:
+                case 9:
                     displayStatistics(shop);
                     break;
 
@@ -127,11 +134,10 @@ public class ShopDriver {
         System.out.println("3. Start making ice cream");
         System.out.println("4. Add scoop");
         System.out.println("5. Add topping");
-        System.out.println("6. Remove last ingredient");
-        System.out.println("7. View current ice cream");
-        System.out.println("8. Serve customer");
-        System.out.println("9. Discard current ice cream");
-        System.out.println("10. View shop statistics");
+        System.out.println("6. View current ice cream");
+        System.out.println("7. Serve customer");
+        System.out.println("8. Discard current ice cream");
+        System.out.println("9. View shop statistics");
         System.out.println("0. Exit");
 
         System.out.print("\nEnter your choice: ");
@@ -141,7 +147,16 @@ public class ShopDriver {
      * Displays the available ice cream toppings.
      */
     public static void displayToppings() {
-        System.out.println("Topping selection - coming soon.");
+        System.out.println("Topping selection (name, type, weight): ");
+        System.out.println("Chocolate Sauce, sauce, 20g");
+        System.out.println("Caramel, sauce, 20g");
+        System.out.println("Strawberry Sauce, sauce, 20g");
+        System.out.println("Oreo, crumble, 15g");
+        System.out.println("Cookie Crumbs, crumble, 15g");
+        System.out.println("Gummy Bears, candy, 10g");
+        System.out.println("M&Ms, candy, 10g");
+        System.out.println("Sprinkles, candy, 5g");
+        System.out.println();
     }
 
     /**
