@@ -1,5 +1,10 @@
 import java.util.Stack;
 
+/**
+ * Represents an ice cream dessert as a whole.
+ * Has a container and a stack of ingredients.
+ * Stores the total weight and cost of the dessert.
+ */
 public class IceCream {
     private final String container;
     private final Stack<Ingredient> ingredients = new Stack<>();
@@ -82,9 +87,6 @@ public class IceCream {
     public int getCost() {return cost;}
 
     /**
-     * @return a string describing the dessert
-     */
-    /**
      * Returns a description of the ice cream and
      * its ingredients without modifying the stack.
      *
@@ -106,18 +108,12 @@ public class IceCream {
             if (i < ingredients.size() - 1) {
                 result += ", ";
             }
+            result += "and " + ingredients.get(0);
         }
 
         return result;
     }
 
-    /**
-     * Returns how close this ice cream is to a customer's
-     * order on a 1-10 scale.
-     *
-     * @param expected the customer's ordered ice cream
-     * @return an integer representing the similarity between this and the order
-     */
     /**
      * Compares this ice cream against a customer's order
      * without modifying either ice cream.
