@@ -80,6 +80,16 @@ public class Shop {
     }
 
     /**
+     * Generates a random customer and adds them
+     * and their order to the shop's queues.
+     */
+    public void addCustomer() {
+        addCustomer(new Customer());
+    }
+
+
+
+    /**
      * Adds a customer and their corresponding order
      * to the shop's queues.
      * @param customer the customer joining the queue
