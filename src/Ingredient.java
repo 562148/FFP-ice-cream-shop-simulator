@@ -20,7 +20,7 @@ public abstract class Ingredient implements Weighable {
      * @throws IllegalArgumentException if the information is invalid
      */
     public Ingredient(String name, int weight, int maxWeight, int costPerKilo) {
-        if (name == null || name.trim().isEmpty() || weight <= 0 || maxWeight <= 0 || costPerKilo < 0) {
+        if (name == null || name.trim().isEmpty() || weight <= 0 || maxWeight < 0 || costPerKilo < 0) {
             throw new IllegalArgumentException("Invalid ingredient information.");
         }
 
@@ -54,4 +54,15 @@ public abstract class Ingredient implements Weighable {
      * @return the cost of the set amount of the ingredient in cents
      */
     public int getCost() {return (int) (costPerKilo / 1000.0 * weight);}
+
+    /**
+     * Returns whether this ingredient matches the other
+     * ingredient passed as a parameter.
+     *
+     * @param other the ingredient to compare to this one
+     * @return true if the other ingredient's name, weight, and max weight match
+     */
+    public boolean compare(Ingredient other) {
+        return (name.equals(other.getName()) && weight == other.getWeight() && maxWeight == other.getMaxWeight());
+    }
 }
