@@ -38,7 +38,8 @@ public class ShopDriver {
             switch (choice) {
 
                 case 1:
-                    System.out.println("Add customer - coming soon.");
+                    shop.addCustomer();
+                    System.out.println("A new customer has arrived!");
                     break;
 
                 case 2:
