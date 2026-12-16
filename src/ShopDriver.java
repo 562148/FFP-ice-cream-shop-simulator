@@ -172,7 +172,17 @@ public class ShopDriver {
                 }
 
                 case 6:
-                    System.out.println("Remove ingredient - coming soon.");
+                    if (!shop.hasCurrentIceCream()
+                            || shop.getCurrentIceCream()
+                            .getIngredients().isEmpty()) {
+
+                        System.out.println("No ingredients to view.");
+
+                    } else {
+                        System.out.println("Last ingredient: "
+                                + shop.getCurrentIceCream()
+                                .getIngredients().peek());
+                    }
                     break;
 
                 case 7:
@@ -246,7 +256,7 @@ public class ShopDriver {
         System.out.println("3. Start making ice cream");
         System.out.println("4. Add scoop");
         System.out.println("5. Add topping");
-        System.out.println("6. Remove last ingredient");
+        System.out.println("6. View last ingredient");
         System.out.println("7. View current ice cream");
         System.out.println("8. Serve customer");
         System.out.println("9. Discard current ice cream");
