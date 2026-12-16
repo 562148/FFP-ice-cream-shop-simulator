@@ -53,9 +53,18 @@ public class IceCream {
     }
 
     /**
-     * @return a stack containing each scoop and topping in the dessert
+     * Returns a copy of the ingredient stack.
+     *
+     * @return a defensive copy of the ingredients
      */
-    public Stack<Ingredient> getIngredients() {return ingredients;}
+    public Stack<Ingredient> getIngredients() {
+
+        Stack<Ingredient> copy = new Stack<>();
+
+        copy.addAll(ingredients);
+
+        return copy;
+    }
 
     /**
      * @return the type of container storing the ice cream
@@ -75,20 +84,31 @@ public class IceCream {
     /**
      * @return a string describing the dessert
      */
+    /**
+     * Returns a description of the ice cream and
+     * its ingredients without modifying the stack.
+     *
+     * @return a description of the ice cream
+     */
+    @Override
     public String toString() {
-        String string = "a " + container + " with ";
-        Stack<Ingredient> temp = new Stack<>();
-        int size = ingredients.size();
 
-        for (int i = 0; i < size; i++) {
-            temp.push(ingredients.pop());
+        if (ingredients.isEmpty()) {
+            return "an empty " + container;
         }
-        for (int i = 0; i < size - 1; i++) {
-            string += ingredients.push(temp.pop()) + ", ";
-        }
-        string += "and " + ingredients.push(temp.pop());
 
-        return string;
+        String result = "a " + container + " with ";
+
+        for (int i = 0; i < ingredients.size(); i++) {
+
+            result += ingredients.get(i);
+
+            if (i < ingredients.size() - 1) {
+                result += ", ";
+            }
+        }
+
+        return result;
     }
 
     /**
@@ -98,23 +118,42 @@ public class IceCream {
      * @param expected the customer's ordered ice cream
      * @return an integer representing the similarity between this and the order
      */
+    /**
+     * Compares this ice cream against a customer's order
+     * without modifying either ice cream.
+     *
+     * @param expected the customer's requested order
+     * @return an accuracy rating from 1 to 10
+     */
     public int compare(IceCream expected) {
-        Stack<Ingredient> compare = expected.getIngredients();
-        Stack<Ingredient> temp = new Stack<>();
-        int maxScore = ingredients.size() + compare.size() + 1;
-        double score = 0;
 
-        while (true) {
-            if (ingredients.peek().getMaxWeight() == 0 && compare.peek().getMaxWeight() != 0) {
-                    compare.pop();
-            } else if (compare.peek().getMaxWeight() == 0 && ingredients.peek().getMaxWeight() != 0) {
-                    ingredients.pop();
-            } else if (temp.push(ingredients.pop()).compare(compare.pop())) {
-                score += 2;
-            }
-            if (ingredients.isEmpty() || compare.isEmpty()) {
-                return (int) (score / maxScore * 10 + 1);
+        if (expected == null) {
+            return 1;
+        }
+
+        int total = Math.max(
+                ingredients.size(),
+                expected.ingredients.size()) + 1;
+
+        int matches = 0;
+
+        if (container.equalsIgnoreCase(expected.container)) {
+            matches++;
+        }
+
+        int limit = Math.min(
+                ingredients.size(),
+                expected.ingredients.size());
+
+        for (int i = 0; i < limit; i++) {
+
+            if (ingredients.get(i).compare(
+                    expected.ingredients.get(i))) {
+
+                matches++;
             }
         }
+
+        return 1 + (9 * matches / total);
     }
 }
