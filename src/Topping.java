@@ -9,11 +9,11 @@ public abstract class Topping extends Ingredient {
      * @param name the name of the topping
      * @param weight the weight in grams
      * @param maxWeight the maximum allowed weight in grams
-     * @param costPerGram the cost per gram in cents
+     * @param costPerKilo the cost per kilogram in cents
      */
-    public Topping(String name, int weight, int maxWeight, int costPerGram) {
+    public Topping(String name, int weight, int maxWeight, int costPerKilo) {
 
-        super(name, weight, maxWeight, costPerGram);
+        super(name, weight, maxWeight, costPerKilo);
     }
 
     /**
