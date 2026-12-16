@@ -109,7 +109,7 @@ public class IceCream {
                 result += ", ";
             }
         }
-        result += "and " + ingredients.get(0);
+        result += " and " + ingredients.get(0);
 
         return result;
     }
