@@ -1,2 +1,5 @@
-public class Sauce {
+public class Sauce extends Topping {
+    public Sauce(String name, int weight) {
+        super(name, weight, 40, 200);
+    }
 }
