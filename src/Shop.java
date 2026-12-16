@@ -159,19 +159,45 @@ public class Shop {
     }
 
     /**
-     * Serves the front customer with the front ice cream. Prints the
-     * similarity between the served ice cream and their order.
-     * @throws NoSuchElementException if there are no customers or no ice creams to serve
+     * Serves the current ice cream to the next customer,
+     * evaluates order accuracy, and removes the fulfilled order.
+     *
+     * @return the accuracy rating of the served ice cream
+     * @throws NoSuchElementException if no customers are waiting
+     * @throws IllegalStateException if no ice cream is ready
      */
-    public void serve() {
-        if (customers.isEmpty()) {
-            throw new NoSuchElementException("No customers to serve.");
+    public int serve() {
+
+        if (!hasCustomers()) {
+            throw new NoSuchElementException(
+                    "No customers to serve.");
         }
-        if (iceCreams.isEmpty()) {
-            throw new NoSuchElementException("No ice creams to serve.");
+
+        if (!hasCurrentIceCream()
+                || currentIceCream.getIngredients().isEmpty()) {
+            throw new IllegalStateException(
+                    "No completed ice cream to serve.");
         }
-        System.out.println(customers.peek().getName() + " was served " + iceCreams.peek() + ".");
-        System.out.println("Accuracy Rating: " + iceCreams.poll().compare(customers.poll().getOrder()) + "/10");
+
+        Customer customer = customers.peek();
+        IceCream expectedOrder = iceCreams.peek();
+
+        String description = currentIceCream.toString();
+
+        int accuracy = currentIceCream.compare(expectedOrder);
+
+        customers.poll();
+        iceCreams.poll();
+
+        currentIceCream = null;
+
+        System.out.println(customer.getName()
+                + " was served " + description + ".");
+
+        System.out.println("Accuracy Rating: "
+                + accuracy + "/10");
+
+        return accuracy;
     }
 
     /**
