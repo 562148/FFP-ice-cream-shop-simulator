@@ -8,7 +8,7 @@ public abstract class Ingredient implements Weighable {
     private final String name;
     private final int weight;
     private final int maxWeight;
-    private final int costPerGram;
+    private final int costPerKilo;
 
     /**
      * Constructs an ingredient with its weight and cost information.
@@ -16,18 +16,18 @@ public abstract class Ingredient implements Weighable {
      * @param name the name of the ingredient
      * @param weight the weight in grams
      * @param maxWeight the maximum allowed weight in grams
-     * @param costPerGram the cost per gram in cents
+     * @param costPerKilo the cost per kilogram in cents
      * @throws IllegalArgumentException if the information is invalid
      */
-    public Ingredient(String name, int weight, int maxWeight, int costPerGram) {
-        if (name == null || name.trim().isEmpty() || weight <= 0 || maxWeight <= 0 || costPerGram < 0) {
+    public Ingredient(String name, int weight, int maxWeight, int costPerKilo) {
+        if (name == null || name.trim().isEmpty() || weight <= 0 || maxWeight <= 0 || costPerKilo < 0) {
             throw new IllegalArgumentException("Invalid ingredient information.");
         }
 
         this.name = name;
         this.weight = weight;
         this.maxWeight = maxWeight;
-        this.costPerGram = costPerGram;
+        this.costPerKilo = costPerKilo;
     }
 
     /**
@@ -46,12 +46,12 @@ public abstract class Ingredient implements Weighable {
     public int getMaxWeight() {return maxWeight;}
 
     /**
-     * @return the cost of one gram of the ingredient in cents
+     * @return the cost of one kilogram of the ingredient in cents
      */
-    public int getCostPerGram() {return costPerGram;}
+    public int getCostPerKilo() {return costPerKilo;}
 
     /**
      * @return the cost of the set amount of the ingredient in cents
      */
-    public int getCost() {return costPerGram * weight;}
+    public int getCost() {return (int) (costPerKilo / 1000.0 * weight);}
 }

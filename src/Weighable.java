@@ -14,9 +14,9 @@ public interface Weighable {
     int getMaxWeight();
 
     /**
-     * @return the cost of a gram of the ingredient
+     * @return the cost of a kilogram of the ingredient
      */
-    int getCostPerGram();
+    int getCostPerKilo();
 
     /**
      * @return the total cost of the ingredient in cents
